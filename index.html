@@ -61,6 +61,19 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
             text-align: center;
         }
+        .cta {
+        background-color: #007bff;
+        color: white;
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+        }
+        .cta:hover {
+            background-color: #0056b3;
+        }
         .tab-content.active {
             display: block;
         }
@@ -215,24 +228,22 @@
             </div>
         </div>
 
-        <div style="text-align: center;">
-            <div class="cta">
-                <p>Make an offer: $1,800,000</p>
-            </div>
+    <div style="text-align: center;">
+        <div class="cta" onclick="window.location.href='pizza.com';" style="cursor: pointer;">
+            <p>Make an offer: $1,800,000</p>
         </div>
+    </div>
+
     </main>
 
     <script>
         function switchTab(event, tabName) {
-            // Hide all tab contents
             const tabContents = document.querySelectorAll('.tab-content');
             tabContents.forEach(content => content.classList.remove('active'));
 
-            // Remove active class from all buttons
             const tabButtons = document.querySelectorAll('.tab-button');
             tabButtons.forEach(button => button.classList.remove('active'));
 
-            // Show selected tab and mark button as active
             document.getElementById(tabName).classList.add('active');
             event.currentTarget.classList.add('active');
         }
